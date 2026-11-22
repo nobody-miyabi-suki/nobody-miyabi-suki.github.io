@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Eridu Daily Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0508;--rose:#ff8fb1;--crim:#e0203f;--gold:#f3d9c4;--ink:#fdf2f5;--mute:#c9a9b3;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);height:100%}
+body{min-height:100%;color:var(--ink);font-family:Sora,Vazirmatn,Tahoma,sans-serif;font-size:15px;line-height:1.7;font-weight:400;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 85% 0,rgba(224,32,63,.30),transparent 70%),radial-gradient(50% 40% at 0 100%,rgba(255,143,177,.16),transparent 70%),linear-gradient(180deg,#0b0508,#14070d)}
+.screen{display:none;min-height:100vh;padding:24px 20px;position:relative;max-width:760px;margin:0 auto}
+.screen.on{display:block}
+.bungee{font-family:Sora,Vazirmatn,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+/* fake page */
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+header b{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);padding-left:14px;border-left:3px solid var(--crim)}
+header span{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+header span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose)}
+.hero{position:relative;padding:34px 26px 38px;margin-bottom:18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(224,32,63,.35),rgba(20,7,13,.6) 60%),var(--glass);overflow:hidden}
+.hero::before{content:"";position:absolute;top:16px;right:16px;width:28px;height:28px;border-top:2px solid var(--rose);border-right:2px solid var(--rose);border-radius:0 8px 0 0}
+.hero::after{content:"";position:absolute;left:-40px;bottom:30px;width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--rose))}
+.hero h1{font-size:clamp(36px,10vw,56px);margin-bottom:14px}
+.hero p{font-size:15px;font-weight:300;color:#f3dbe2;max-width:46ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.card h3{font-size:16px;font-weight:600;color:var(--rose);margin-bottom:6px}
+.card p{font-size:14px;font-weight:300;color:var(--mute)}
+.btn{margin:30px 0 10px;border:1px solid rgba(255,255,255,.35);cursor:pointer;color:#fff;font:600 16px Sora,sans-serif;letter-spacing:.04em;padding:16px 34px;border-radius:14px;background:linear-gradient(135deg,#ff3c5f,#c3122f);box-shadow:0 10px 30px rgba(224,32,63,.45),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 14px 38px rgba(224,32,63,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:active{transform:scale(.97)}
+/* enter + signal */
+#enter{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;cursor:pointer;padding:20px;background:radial-gradient(60% 45% at 50% 40%,rgba(224,32,63,.28),transparent 70%),#0b0508}
+#enter h1{font-size:clamp(34px,10vw,58px);font-weight:300;letter-spacing:.02em}
+#enter p{font-size:12px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);padding:12px 26px;border:1px solid rgba(243,217,196,.45);border-radius:40px;animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 24px rgba(243,217,196,.35)}}
+#sig{display:none;position:fixed;inset:0;z-index:40;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px;background:radial-gradient(50% 40% at 50% 50%,rgba(224,32,63,.35),transparent 70%),#050203}
+#sig.on{display:flex}
+#sig h2{font-size:clamp(28px,8vw,44px)}
+#sig p{font-size:13px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+#sig::after{content:"";width:180px;height:2px;margin-top:10px;background:linear-gradient(90deg,var(--crim),var(--rose));transform-origin:left;animation:load 1.7s ease-out forwards}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.glitch #fake{animation:gl .16s steps(2) infinite}
+@keyframes gl{0%{transform:translate(-7px,0);filter:brightness(1.4)}50%{transform:translate(8px,0) skewX(3deg)}100%{transform:translate(-2px,0)}}
+/* gift */
+#gift{text-align:center;padding-top:10vh;max-width:none;background:radial-gradient(45% 35% at 50% 52%,rgba(224,32,63,.30),transparent 70%)}
+#gift h2{font-size:clamp(28px,8vw,42px);margin-bottom:12px}
+#gift p{font-size:12px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.box{position:relative;width:170px;height:170px;margin:80px auto 20px;cursor:pointer;animation:float 2.6s ease-in-out infinite;filter:drop-shadow(0 22px 30px rgba(224,32,63,.5))}
+@keyframes float{50%{transform:translateY(-10px)}}
+.box.shake{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.base{position:absolute;bottom:0;width:100%;height:112px;background:linear-gradient(160deg,#ff3c5f,#9d0f27);border-radius:6px}
+.base::before{content:"";position:absolute;left:50%;width:26px;margin-left:-13px;top:0;bottom:0;background:linear-gradient(90deg,#e9cdb6,var(--gold),#e9cdb6)}
+.lid{position:absolute;top:18px;left:-9px;width:188px;height:46px;background:linear-gradient(160deg,#ff5273,#b8122d);border-radius:6px;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .8s}
+.lid::before{content:"";position:absolute;left:50%;width:26px;margin-left:-13px;top:0;bottom:0;background:linear-gradient(90deg,#e9cdb6,var(--gold),#e9cdb6)}
+.lid::after{content:"";position:absolute;left:50%;top:-24px;margin-left:-24px;width:48px;height:28px;border:7px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0}
+.box.open .lid{transform:translateY(-150px) rotate(-25deg);opacity:0}
+.box.open{animation:none}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:30}
+/* reveal */
+#reveal{text-align:center;padding-top:44px}
+#reveal>.bungee:first-child{font-size:12px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.hb{margin:18px 0 4px}
+.hb span{display:block}
+.hb .l1{font-size:clamp(18px,5vw,26px);font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.hb .l2{font-size:clamp(76px,26vw,150px);font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff 20%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(224,32,63,.6))}
+#reveal.on .l1,#reveal.on .l2,#reveal.on .cards{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+#reveal.on .l2{animation-delay:.15s}#reveal.on .cards{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.char{width:158px;height:240px;position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(243,217,196,.55);background:linear-gradient(165deg,#7a1230,#1a0710);box-shadow:0 16px 36px rgba(224,32,63,.35);transition:transform .25s}
+.char:hover{transform:translateY(-6px)}
+.char img{width:100%;height:100%;object-fit:cover;object-position:top}
+.char .n{position:absolute;bottom:0;left:0;right:0;padding:26px 10px 12px;background:linear-gradient(transparent,rgba(11,5,8,.92));font-weight:600;font-size:15px}
+.char .s{position:absolute;top:10px;left:0;right:0;z-index:2;text-align:center;color:var(--gold);font-size:11px;letter-spacing:.18em}
+.char .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;padding:10px}
+.letter{display:none;max-width:540px;margin:10px auto 50px;padding:34px 26px;text-align:right;direction:rtl;white-space:pre-wrap;min-height:100px;font-family:Vazirmatn,Tahoma,sans-serif;font-size:18px;line-height:2.2;color:#3a1520;background:#fff6f1;border-radius:10px;border-top:4px solid var(--crim);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(224,32,63,.25)}
+.letter.on{display:block}
+.mute{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:60;width:42px;height:42px;display:grid;place-items:center;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid var(--line);border-radius:50%;cursor:pointer}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.buffwrap{display:none;text-align:center;max-width:540px;margin:0 auto 60px}
+.buffwrap.on{display:block}
+#buff{font-family:Vazirmatn,Sora,sans-serif;font-weight:700;margin:0 0 20px}
+#bt{direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;font-size:19px;line-height:2;min-height:70px;padding:0 10px;color:var(--gold)}
+#bt.pop{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+</style>
+</head>
+<body>
+<button class="mute hidden" id="mute" aria-label="Toggle music">🔊</button>
+<canvas id="cv"></canvas>
+
+<div id="enter"><h1 class="bungee">New Eridu<br>Hollow News</h1><p>Tap to enter</p></div>
+<!-- 1: fake normal page -->
+<section class="screen on" id="fake">
+  <header><b class="bungee">NEW ERIDU HOLLOW NEWS</b><span>Proxy Network · Online</span></header>
+  <div class="hero">
+    <h1 class="bungee">Daily Briefing</h1>
+    <p>Hollow activity is stable in Sector 6. Victoria Housekeeping reminds all Proxies to stock up on Bangboo snacks before the next commission.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Commission board</h3><p>Three new requests from Belobog Heavy Industries are waiting.</p></div>
+    <div class="card"><h3>Video Store tips</h3><p>Old tapes are back in stock. Ask the Proxy about rare titles.</p></div>
+    <div class="card"><h3>Bangboo report</h3><p>Eous says everything is fine. Eous is not sure about that.</p></div>
+  </div>
+  <button class="btn bungee" id="claim">Claim daily login</button>
+</section>
+
+<div id="sig"><h2 class="bungee">Incoming transmission</h2><p>Unknown sender is connecting...</p></div>
+
+<!-- 2: gift -->
+<section class="screen" id="gift">
+  <h2 class="bungee">A package arrived for you</h2>
+  <p>Tap the box</p>
+  <div class="box" id="box"><div class="base"></div><div class="lid"></div></div>
+</section>
+
+<!-- 3: reveal -->
+<section class="screen" id="reveal">
+  <div class="bungee" style="color:var(--gold);font-size:14px">★★★★★ Birthday pull</div>
+  <h1 class="hb"><span class="l1">Happy Birthday</span><span class="l2">Aqua</span></h1>
+  <div class="cards">
+    <div class="char"><span class="s">★★★★★</span><div class="ph">anby.png</div><img src="anby.png" alt="Anby Demara" onerror="this.remove()"><div class="n">Anby Demara</div></div>
+    <div class="char"><span class="s">★★★★★</span><div class="ph">nicole.png</div><img src="nicole.png" alt="Nicole Demara" onerror="this.remove()"><div class="n">Nicole Demara</div></div>
+  </div>
+  <div class="letter" id="letter"></div>
+  <div class="buffwrap" id="buffwrap"><button class="btn" id="buff">یه بافِ تولد بگیر ✨</button><p id="bt"></p></div>
+</section>
+
+
+<script>
+const $=id=>document.getElementById(id);
+let ac,muted=false;
+function A(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,d,type='square',v=.08,t0=0,slide){const c=A();if(!c||muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type;const t=c.currentTime+t0;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)}
+const sfx={
+ click:()=>tone(880,.08),
+ glitch:()=>{for(let i=0;i<8;i++)tone(100+Math.random()*1500,.06,'sawtooth',.06,i*.05)},
+ beep:()=>{tone(660,.1);tone(990,.15,'square',.08,.12)},
+ rattle:()=>{for(let i=0;i<10;i++)tone(200+(i%2)*60,.06,'square',.05,i*.08)},
+ pop:()=>{tone(300,.3,'sine',.2,0,40);[523,659,784,1047].forEach((f,i)=>tone(f,.4,'triangle',.1,.15+i*.1))},
+ sparkle:()=>[1568,2093,2637].forEach((f,i)=>tone(f,.2,'sine',.05,i*.06))
+};
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');scrollTo(0,0)}
+
+// confetti
+const cv=$('cv'),cx=cv.getContext('2d');let P=[],running=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(n=140,x=innerWidth/2,y=innerHeight/2){const cols=['#ff1e3c','#ffd24a','#fff','#ff5c6e','#ff8a00'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*10;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:Math.random()*6.3,c:cols[i%5],w:5+Math.random()*6,l:120+Math.random()*80})}if(!running){running=true;loop()}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.99;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()});P=P.filter(p=>p.l>0&&p.y<cv.height+20);if(P.length)requestAnimationFrame(loop);else running=false}
+
+// music: menu.mp3 loops, gift.mp3 plays once (plain <audio>, works from file:// and hosted)
+const menuA=new Audio('menu.mp3'),giftA=new Audio('gift.mp3');
+menuA.loop=true;menuA.preload=giftA.preload='auto';
+let want=null,unlocked=false,VOL=.6;
+function fade(a,to,ms,done){const from=a.volume,st=performance.now();(function f(){const k=Math.min(1,(performance.now()-st)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(done)done()})()}
+function menuMusic(){want='menu';menuA.volume=0;menuA.play().then(()=>fade(menuA,VOL,600)).catch(e=>console.warn('menu.mp3:',e))}
+function finalMusic(){
+  want='final';
+  fade(menuA,0,400,()=>menuA.pause());
+  giftA.currentTime=0;giftA.volume=0;
+  giftA.play().then(()=>fade(giftA,VOL,500)).catch(e=>console.warn('gift.mp3:',e));
+}
+giftA.addEventListener('timeupdate',()=>{const left=giftA.duration-giftA.currentTime;if(left<2&&isFinite(left))giftA.volume=Math.max(0,VOL*left/2)});
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{
+  if(unlocked)return;unlocked=true;A();
+  // unlock gift audio silently so it can start later without a tap
+  giftA.muted=true;giftA.play().then(()=>{giftA.pause();giftA.currentTime=0;giftA.muted=muted}).catch(()=>{giftA.muted=muted});
+  menuMusic();
+},{passive:true}));
+$('mute').onclick=()=>{muted=!muted;menuA.muted=giftA.muted=muted;$('mute').textContent=muted?'🔇':'🔊'};
+
+// flow
+let started=false;
+function startSignal(){
+  if(started)return;started=true;
+  A();sfx.glitch();document.body.classList.add('glitch');
+  setTimeout(()=>{document.body.classList.remove('glitch');$('sig').classList.add('on');sfx.beep()},900);
+  setTimeout(()=>{$('sig').classList.remove('on');go('gift');sfx.beep()},2600);
+}
+$('claim').onclick=()=>{sfx.click();startSignal()};
+$('enter').onclick=()=>{$('enter').remove();setTimeout(startSignal,20000)};
+
+let opened=false;
+$('box').onclick=()=>{
+  if(opened)return;opened=true;A();
+  const b=$('box');b.classList.add('shake');sfx.rattle();
+  setTimeout(()=>{b.classList.remove('shake');b.classList.add('open');sfx.pop();burst(180,innerWidth/2,innerHeight*.45);finalMusic()},1000);
+  setTimeout(()=>{go('reveal');$('mute').classList.remove('hidden');burst(160);sfx.sparkle();setTimeout(()=>{burst(100,innerWidth*.2,innerHeight*.3);sfx.sparkle()},600);setTimeout(()=>{burst(100,innerWidth*.8,innerHeight*.3);sfx.sparkle()},1000);setTimeout(typeLetter,1800)},2200);
+};
+document.addEventListener('click',e=>{if($('reveal').classList.contains('on')){burst(18,e.clientX,e.clientY);sfx.sparkle()}});
+
+const text=`سلام آکوا 🌷
+
+تولدت مبارک! 🎂
+
+امروز فقط می‌خوام یه چیز رو بدونی: وجود تو برای آدم‌های دور و برت مهمه، حتی وقتی خودت اینو حس نمی‌کنی.
+
+اگه این روزا یه کم دلت گرفته، اشکالی نداره. همه‌ی ما بعضی وقتا حالمون خوب نیست و این از ارزش آدم هیچی کم نمی‌کنه. یه روز بد، یه زندگی بد نیست. همه‌چیز کم‌کم بهتر می‌شه.
+
+چیزی که من از تو دیدم اینه که آدم مهربون و باحالی هستی و حرف زدن باهات حال آدمو بهتر می‌کنه. عشقت به ZZZ و بازی‌ها هم قشنگه، چون نشون می‌ده چقدر از چیزای کوچیک ذوق می‌کنی.
+
+امیدوارم امسال پیتی‌هات همه‌ش ۵۰/۵۰ رو ببرن، نیکول و انبی همیشه تو اکانتت باشن، و روزایی که پیش رو داری پر از آرامش و خنده باشه.
+
+و اگه یه روز خواستی حرف بزنی یا فقط یه کم بخندی، من هستم.
+
+تولدت مبارک،
+از طرف رِن ❤️`;
+function typeLetter(){
+  const L=$('letter');L.classList.add('on');let i=0;
+  (function t(){L.textContent=text.slice(0,i++);if(i%4===0)tone(1200+Math.random()*300,.02,'square',.015);if(i<=text.length)setTimeout(t,28);else $('buffwrap').classList.add('on')})();
+}
+
+const buffs=['بافِ آرامش: لازم نیست امروز همه‌چیز عالی باشه. همین که هستی کافیه 🌙','بافِ انرژی: تو از چیزی که فکر می‌کنی قوی‌تری 💪','بافِ شانس: پول بعدی‌ت قطعاً ۵ ستاره‌ست! 🍀','بافِ لبخند: این روزا هم می‌گذره و تو داری خوب پیش می‌ری 🌷','بافِ دوست‌داشتنی: دنیا با آدمی مثل تو جای بهتریه 💖','بافِ تولد: امروز روز توئه، حق داری حسابی خوش بگذرونی 🎉'];
+let bi=0;
+$('buff').onclick=e=>{e.stopPropagation();const t=$('bt');t.textContent=buffs[bi++%buffs.length];t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');burst(60,innerWidth/2,innerHeight*.7);sfx.sparkle()};
+</script>
+</body>
+</html>
